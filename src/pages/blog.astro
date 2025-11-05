@@ -1,0 +1,24 @@
+---
+import Root from "@/layouts/Root.astro";
+import Articles from "@/components/Articles.astro";
+import ArticleFallback from "@/components/ArticleFallback.astro";
+import { getStrapiClient } from "@/services/strapiClientService.ts";
+
+let data: any = [];
+
+try {
+  const client = getStrapiClient();
+  const response = await client.collection("articles").find({ populate: "*" });
+  data = response?.data || [];
+} catch (err) {
+  console.error("Error fetching articles:", err);
+}
+---
+
+<Root>
+  <section class="w-full mx-auto max-w-7xl px-10">
+    <Articles server:defer data={data}>
+      <ArticleFallback slot="fallback" />
+    </Articles>
+  </section>
+</Root>

@@ -1,0 +1,14 @@
+---
+import ArticleCard from "@/components/ArticleCard.astro";
+const { data } = Astro.props as { data: { title: string; subtitle: string; description: string }[] };
+---
+
+<div class="w-full grid grid-cols-4 gap-6">
+  {
+    data.length > 0 ? (
+      data.map((article: any) => <ArticleCard title={article.title} subtitle={article.subtitle} description={article.description} />)
+    ) : (
+      <p class="col-span-4 text-gray-500">No se encontraron artículos.</p>
+    )
+  }
+</div>
